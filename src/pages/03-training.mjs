@@ -10,7 +10,7 @@ const FILTERS = [['all', 'Everything'], ['open', 'Open sessions'], ['girls', 'Gi
 export function body({ site, timetable, venues }) {
   return `
 <header class="phead trim">
-  <div class="wrap"><h1>Training times</h1><p>Season ${esc(site.season)}. New players start with a free taster session.</p></div>
+  <div class="wrap"><p class="kicker">Train with us</p><h1>Training times</h1><p>Season ${esc(site.season)}. New players start with a free taster session.</p></div>
 </header>
 
 <section class="band">
@@ -23,8 +23,9 @@ export function body({ site, timetable, venues }) {
   </div>
 </section>
 
-<section class="band tint">
+<section class="band ink">
   <div class="wrap">
+    <p class="kicker">Where we play</p>
     <h2>Venues</h2>
     <div class="venues">
       ${Object.values(venues).map(v => `<div class="venue trim"><h3>${esc(v.name)}</h3><p>${v.address.map(esc).join('<br>')}</p><a href="${mapLink(v)}">Open in maps</a></div>`).join('')}

@@ -21,13 +21,14 @@ export function body({ site }) {
 <div class="phead-photo">
   <div class="photo fade"><img src="/img/action-2.jpg" alt="" width="1279" height="1600" style="object-position:50% 25%"></div>
   <header class="phead trim" style="background:transparent">
-    <div class="wrap"><h1>Book a free taster</h1><p>Never played? Perfect. Your first session is free. Here's what happens, and how to book.</p></div>
+    <div class="wrap"><p class="kicker">Your first session is free</p><h1>Book a free taster</h1><p>Never played? Perfect. Here's what happens, and how to book.</p></div>
   </header>
 </div>
 
 <section class="band">
   <div class="wrap formwrap">
     <div>
+      <p class="kicker">Four steps</p>
       <h2>How a taster works</h2>
       <ol class="steps">
         <li><div><b>Book below</b>Tell us who's playing and which group suits them. If you're not sure, we'll help you choose.</div></li>
@@ -66,6 +67,7 @@ export function body({ site }) {
 
 <section class="band tint faq">
   <div class="wrap">
+    <p class="kicker">FAQ</p>
     <h2>Questions parents ask</h2>
     ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}
   </div>

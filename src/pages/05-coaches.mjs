@@ -1,4 +1,4 @@
-import { esc } from '../layout.mjs';
+import { esc, varsity } from '../layout.mjs';
 
 export const meta = {
   path: '/coaches', slug: 'coaches', title: 'Coaches',
@@ -11,7 +11,7 @@ export function body({ coaches }) {
 <div class="phead-photo">
   <div class="photo fade"><img src="/img/action-1.jpg" alt="" width="1600" height="1066"></div>
   <header class="phead trim" style="background:transparent">
-    <div class="wrap"><h1>Coaches</h1><p>Licensed coaches at every session, and people who love the game.</p></div>
+    <div class="wrap"><p class="kicker">Meet the team</p><h1>Coaches</h1><p>Licensed coaches at every session, and people who love the game.</p></div>
   </header>
 </div>
 
@@ -19,11 +19,15 @@ export function body({ coaches }) {
   <div class="wrap">
     <div class="coaches">
       ${coaches.map(c => `<article class="coach">
-        <div class="mono" aria-hidden="true">${esc(c.name[0])}</div>
-        <h3>Coach ${esc(c.name)}</h3>
-        <p class="role">${esc(c.role)}</p>
-        <div class="bio">${c.bio.map(p => `<p>${esc(p)}</p>`).join('')}</div>
-        <p class="fav">${esc(c.fav)}</p>
+        <div class="coach-top trim${c.photo ? ' has-photo' : ''}">
+          ${c.photo ? `<img src="/img/${esc(c.photo)}" alt="" loading="lazy">` : ''}
+          <div><h3>Coach ${esc(c.name)}</h3><p class="role">${esc(c.role)}</p></div>
+          ${varsity(c.name[0], 'gold', '')}
+        </div>
+        <div class="coach-body">
+          <div class="bio">${c.bio.map(p => `<p>${esc(p)}</p>`).join('')}</div>
+          <p class="fav">${esc(c.fav)}</p>
+        </div>
       </article>`).join('')}
     </div>
   </div>

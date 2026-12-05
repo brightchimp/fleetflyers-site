@@ -1,12 +1,23 @@
-import { esc, varsity, button, tasterHref, dayCards } from '../layout.mjs';
+import { esc, varsity, sideWord, button, tasterHref, dayCards } from '../layout.mjs';
+
+// Draft quotes are placeholders: they only show in a local build run with DRAFTS=1.
+const showDrafts = !!process.env.DRAFTS;
 
 export const meta = { path: '/', slug: 'home', title: 'Home', image: 'u12-tournament.jpg' };
 
-export function body({ site, timetable, venues, teams }) {
+export function body({ site, timetable, venues, teams, coaches, quotes }) {
   const saturday = timetable.sessions.filter(s => s.category === 'open');
+  const nums = [
+    [String(timetable.sessions.length), 'sessions every week'],
+    [String(coaches.length), 'coaches'],
+    [String(Object.keys(venues).length), 'venues around Fleet'],
+    ['8', 'the age you can start']
+  ];
+  const voices = quotes.filter(q => showDrafts || !q.draft);
   return `
 <section class="hero trim" aria-labelledby="hero-title">
   <div class="photo fade"><img src="/img/u12-tournament.jpg" alt="Young Fleet Flyers players chasing the ball during a tournament game" width="1600" height="1067" fetchpriority="high"></div>
+  ${sideWord('FLYERS')}
   <div class="hero-in">
     <p class="kicker">Fleet &amp; Church Crookham</p>
     <h1 id="hero-title">Never played? Perfect.</h1>
@@ -16,7 +27,13 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band ink" aria-labelledby="promise-title">
+<section class="nums-band" aria-label="The club in numbers">
+  <ul class="wrap nums">
+    ${nums.map(([n, l]) => `<li>${varsity(n, 'gold', '')}<span>${esc(l)}</span></li>`).join('')}
+  </ul>
+</section>
+
+<section class="band" aria-labelledby="promise-title">
   <div class="wrap">
     <p class="kicker">The club</p>
     <h2 id="promise-title">One club, and everyone plays</h2>
@@ -29,7 +46,7 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="sat-title">
+<section class="band tint" aria-labelledby="sat-title">
   <div class="wrap split">
     <div>
       <p class="kicker">Start here</p>
@@ -42,7 +59,7 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="path-title">
+<section class="band" aria-labelledby="path-title">
   <div class="wrap">
     <p class="kicker">The pathway</p>
     <h2 id="path-title">Find your team</h2>
@@ -56,6 +73,16 @@ export function body({ site, timetable, venues, teams }) {
 <div class="strip trim" role="img" aria-label="For the love of the game">
   <div class="wrap">${varsity('FOR THE LOVE', 'white', '')}${varsity('OF THE GAME', 'white', '')}</div>
 </div>
+
+${voices.length ? `<section class="band ink" aria-labelledby="voices-title">
+  <div class="wrap">
+    <p class="kicker">In their words</p>
+    <h2 id="voices-title">Why people play here</h2>
+    <div class="voices">
+      ${voices.map(q => `<figure class="voice${q.draft ? ' draft' : ''}"><blockquote><p>${esc(q.quote)}</p></blockquote><figcaption>${esc(q.who)}</figcaption></figure>`).join('')}
+    </div>
+  </div>
+</section>` : ''}
 
 <section class="band" aria-labelledby="pics-title">
   <div class="wrap">
