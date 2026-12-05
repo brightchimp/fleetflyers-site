@@ -26,6 +26,13 @@ Most changes are edits to the data files. You shouldn't need to touch the page c
 | Coaches and bios | `src/data/coaches.json` |
 | Season, email, phone, social links, Spond link, partners | `src/data/site.json` |
 
+### Quotes and coach photos
+
+- **Quotes** on the home page come from `src/data/quotes.json`. Entries marked `"draft": true` are placeholders and never appear on the live site. Replace them with real quotes (with permission) and remove `"draft": true`. To preview the drafts locally, run `DRAFTS=1 node build.mjs`. If there are no non-draft quotes, the section doesn't appear.
+- **Coach photos:** put a portrait in `src/img/` and add `"photo": "coach-dan.jpg"` to that coach in `coaches.json`. Coaches without a photo get their initial in varsity lettering.
+
+The shot list for a club photo session is in [docs/photo-brief.md](docs/photo-brief.md).
+
 Page wording lives in `src/pages/`, one file per page. Styles are in `src/css/site.css`, and the header and footer are in `src/layout.mjs`.
 
 ## Preview on GitHub Pages

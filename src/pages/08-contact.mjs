@@ -8,10 +8,10 @@ export const meta = {
 export function body({ site, venues }) {
   return `
 <header class="phead trim">
-  <div class="wrap"><h1>Contact us</h1><p>Questions about sessions, teams or the club? We'd love to hear from you.</p></div>
+  <div class="wrap"><p class="kicker">Say hello</p><h1>Contact us</h1><p>Questions about sessions, teams or the club? We'd love to hear from you.</p></div>
 </header>
 
-<section class="band">
+<section class="band ink">
   <div class="wrap">
     <div class="cards">
       <div class="card"><h3>Email</h3><p><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p></div>
@@ -22,8 +22,9 @@ export function body({ site, venues }) {
   </div>
 </section>
 
-<section class="band tint">
+<section class="band">
   <div class="wrap">
+    <p class="kicker">Venues</p>
     <h2>Where we play</h2>
     <div class="venues">
       ${Object.values(venues).map(v => `<div class="venue trim"><h3>${esc(v.name)}</h3><p>${v.address.map(esc).join('<br>')}</p><a href="${mapLink(v)}">Open in maps</a></div>`).join('')}

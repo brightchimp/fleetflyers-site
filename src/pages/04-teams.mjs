@@ -11,7 +11,7 @@ export function body({ teams }) {
 <div class="phead-photo">
   <div class="photo fade"><img src="/img/match-2024-10.jpg" alt="" width="1600" height="1200"></div>
   <header class="phead trim" style="background:transparent">
-    <div class="wrap"><h1>Teams</h1><p>Start anywhere. Go as far as you want.</p></div>
+    <div class="wrap"><p class="kicker">The pathway</p><h1>Teams</h1><p>Start anywhere. Go as far as you want.</p></div>
   </header>
 </div>
 
@@ -28,6 +28,7 @@ export function body({ teams }) {
   <div class="wrap split">
     <div class="pic"><img src="/img/team-photo.jpg" alt="A Fleet Flyers girls' team in crimson kit" loading="lazy" width="1600" height="1200"></div>
     <div>
+      <p class="kicker">Girls' basketball</p>
       <h2>Girls play here</h2>
       <p class="lede">Girls are welcome at every open session, and there are girls-only sessions for U13 and U15 on Tuesday evenings.</p>
       <p>Several of our coaches play for the senior women's team, so there's a path all the way through.</p>

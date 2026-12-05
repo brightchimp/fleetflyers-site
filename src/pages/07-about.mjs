@@ -1,4 +1,4 @@
-import { esc, button, tasterHref } from '../layout.mjs';
+import { esc, varsity, button, tasterHref } from '../layout.mjs';
 
 export const meta = {
   path: '/about', slug: 'about', title: 'About the club',
@@ -19,13 +19,14 @@ export function body({ site }) {
 <div class="phead-photo">
   <div class="photo fade"><img src="/img/awards-2024.jpg" alt="" width="1600" height="1067"></div>
   <header class="phead trim" style="background:transparent">
-    <div class="wrap"><h1>For the love of the game</h1><p>A community basketball club in Fleet and Church Crookham.</p></div>
+    <div class="wrap"><p class="kicker">The club</p><h1>For the love of the game</h1><p>A community basketball club in Fleet and Church Crookham.</p></div>
   </header>
 </div>
 
 <section class="band">
   <div class="wrap split">
     <div>
+      <p class="kicker">About us</p>
       <h2>Who we are</h2>
       <p class="lede">Fleet Flyers is a community club affiliated to Basketball England. We coach juniors from 8, girls and boys, and run senior women's and men's teams.</p>
       <p>We want more people in Fleet playing basketball, whatever their age or experience. For players who want to go further, there's a path through league squads, National League and senior basketball.</p>
@@ -35,11 +36,12 @@ export function body({ site }) {
   </div>
 </section>
 
-<section class="band tint">
+<section class="band ink">
   <div class="wrap">
+    <p class="kicker">Our values</p>
     <h2>What we stand for</h2>
     <ul class="values">
-      ${VALUES.map(([v, s]) => `<li class="trim">${esc(v)}<span>${esc(s)}</span></li>`).join('')}
+      ${VALUES.map(([v, s], i) => `<li class="trim">${varsity(String(i + 1), 'gold', '')}${esc(v)}<span>${esc(s)}</span></li>`).join('')}
     </ul>
   </div>
 </section>
@@ -47,6 +49,7 @@ export function body({ site }) {
 <section class="band">
   <div class="wrap split">
     <div>
+      <p class="kicker">Thank you</p>
       <h2>Partners and supporters</h2>
       <ul class="partners">
         ${site.partners.map(p => `<li>${p.url ? `<a href="${esc(p.url)}">${esc(p.name)}</a>` : esc(p.name)}</li>`).join('')}

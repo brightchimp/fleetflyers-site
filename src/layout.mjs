@@ -18,6 +18,12 @@ export function varsity(text, style = 'gold', label = text) {
   return `<svg class="varsity" viewBox="0 0 ${W} 136" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${t(s.ring, s.ring, 22)}${t(s.fill, s.line, 10)}</svg>`;
 }
 
+// Big outline lettering set vertically, like the lettering down the side of a kit.
+export function sideWord(text) {
+  const W = [...text].length * 76 + 48;
+  return `<svg class="side-word" viewBox="0 0 136 ${W}" style="aspect-ratio:136/${W}" aria-hidden="true" focusable="false"><g transform="translate(136,0) rotate(90)"><text x="${W / 2}" y="104" text-anchor="middle" textLength="${W - 48}" lengthAdjust="spacingAndGlyphs" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round">${esc(text)}</text></g></svg>`;
+}
+
 // Training sessions grouped by day, each as a list with hanging times.
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const TAGS = { open: 'Beginners welcome', girls: 'Girls only', mixed: 'Girls and boys' };
