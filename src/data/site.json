@@ -1,0 +1,22 @@
+{
+  "name": "Fleet Flyers Basketball Club",
+  "short": "Fleet Flyers",
+  "url": "https://www.fleetflyers.co.uk",
+  "tagline": "For the love of the game",
+  "description": "Basketball for everyone in Fleet and Church Crookham. Juniors from 8, girls and boys, senior women and men. Basketball England affiliated, with licensed coaches. Never played? Book a free taster session.",
+  "email": "fleetflyersbasketball@gmail.com",
+  "phone": "07747 481 458",
+  "phoneHref": "+447747481458",
+  "instagram": "https://www.instagram.com/fleetflyersbasketball",
+  "instagramHandle": "@fleetflyersbasketball",
+  "facebook": "https://www.facebook.com/fleetflyersbasketball",
+  "spond": "https://spond.com",
+  "season": "2025–2026",
+  "partners": [
+    { "name": "St Nicholas School", "url": "https://www.st-nicholas.hants.sch.uk/" },
+    { "name": "Church Crookham", "url": "http://www.churchcrookham.org.uk/" },
+    { "name": "Courtmoor School", "url": "" },
+    { "name": "SSAFA", "url": "" }
+  ],
+  "teamwear": { "name": "Starting 5", "url": "http://www.starting5.co.uk/" }
+}

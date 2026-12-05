@@ -1,0 +1,5 @@
+{
+  "st-nicholas": { "name": "St Nicholas School", "address": ["Redfields Lane", "Church Crookham", "Fleet", "GU52 0RF"] },
+  "calthorpe-park": { "name": "Calthorpe Park School", "address": ["Hitches Lane", "Fleet", "GU51 5JA"] },
+  "robert-mays": { "name": "Robert May's School", "address": ["West Street", "Odiham", "Hook", "RG29 1NA"] }
+}

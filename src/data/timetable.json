@@ -1,0 +1,21 @@
+{
+  "note": "One entry per session. Groups with two sessions a week get two entries. Categories: open, mixed, girls, jdl, nl, seniors.",
+  "sessions": [
+    { "group": "U10 Open", "category": "open", "day": "Saturday", "start": "09:00", "end": "10:00", "venue": "st-nicholas" },
+    { "group": "U12 Open", "category": "open", "day": "Saturday", "start": "10:00", "end": "11:00", "venue": "st-nicholas" },
+    { "group": "U14 Open", "category": "open", "day": "Saturday", "start": "11:00", "end": "12:00", "venue": "st-nicholas" },
+    { "group": "U16 Open", "category": "open", "day": "Saturday", "start": "12:00", "end": "13:00", "venue": "st-nicholas" },
+    { "group": "U10 Mixed", "category": "mixed", "day": "Wednesday", "start": "18:00", "end": "19:00", "venue": "st-nicholas" },
+    { "group": "U13/U15 Girls", "category": "girls", "day": "Tuesday", "start": "18:00", "end": "19:00", "venue": "st-nicholas" },
+    { "group": "U12 JDL Boys", "category": "jdl", "day": "Tuesday", "start": "18:00", "end": "19:00", "venue": "calthorpe-park" },
+    { "group": "U14 JDL Boys", "category": "jdl", "day": "Tuesday", "start": "19:00", "end": "20:00", "venue": "calthorpe-park" },
+    { "group": "U16 JDL Boys", "category": "jdl", "day": "Tuesday", "start": "19:00", "end": "20:00", "venue": "calthorpe-park" },
+    { "group": "U14 National League Boys", "category": "nl", "day": "Monday", "start": "19:00", "end": "20:00", "venue": "robert-mays" },
+    { "group": "U14 National League Boys", "category": "nl", "day": "Thursday", "start": "20:00", "end": "21:00", "venue": "robert-mays" },
+    { "group": "U16 National League Boys", "category": "nl", "day": "Tuesday", "start": "19:30", "end": "21:30", "venue": "robert-mays" },
+    { "group": "U16 National League Boys", "category": "nl", "day": "Thursday", "start": "20:00", "end": "21:00", "venue": "robert-mays" },
+    { "group": "Senior Women", "category": "seniors", "day": "Tuesday", "start": "20:00", "end": "21:30", "venue": "st-nicholas" },
+    { "group": "Senior Men (team)", "category": "seniors", "day": "Wednesday", "start": "19:30", "end": "21:30", "venue": "st-nicholas" },
+    { "group": "Senior Men (casual)", "category": "seniors", "day": "Tuesday", "start": "20:00", "end": "21:30", "venue": "robert-mays" }
+  ]
+}

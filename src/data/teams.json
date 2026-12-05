@@ -1,0 +1,8 @@
+[
+  { "key": "open", "label": "Open", "num": "U10–U16", "title": "Open sessions", "who": "Everyone aged 8 to 16, any ability", "text": "Saturday morning sessions by age group. This is where most players start: no experience needed, no trials, just come along. Coaches teach the basics, run games and help every player improve at their own pace." },
+  { "key": "mixed", "label": "Mixed", "num": "U10", "title": "U10 Mixed", "who": "Girls and boys under 10", "text": "A midweek session for younger players who want a second night of basketball, with girls and boys playing together." },
+  { "key": "girls", "label": "Girls", "num": "U13·U15", "title": "Girls", "who": "Girls under 13 and under 15", "text": "Girls-only training on Tuesday evenings, coached by Dan and Grace. Beginners are welcome, and there's a path from here into the senior women's team." },
+  { "key": "jdl", "label": "JDL", "num": "U12–U16", "title": "JDL squads", "who": "Boys under 12, 14 and 16", "text": "League squads that train on Tuesday evenings and play competitive fixtures against other clubs. Players usually move up from the open sessions once they're ready for matches." },
+  { "key": "nl", "label": "NL", "num": "U14·U16", "title": "National League", "who": "Boys under 14 and under 16", "text": "The club's most competitive junior squads, training twice a week and playing in the national league against clubs from across the region." },
+  { "key": "seniors", "label": "Seniors", "num": "16+", "title": "Senior women and men", "who": "Adults, whatever your level", "text": "A senior women's team, a new senior men's team, and a casual senior men's session for anyone who wants a game. Former players, parents and complete newcomers are all welcome." }
+]
