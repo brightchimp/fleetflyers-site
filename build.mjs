@@ -8,6 +8,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = dirname(fileURLToPath(import.meta.url));
 const src = join(root, 'src');
 const out = join(root, '_site');
+// BASE is the path the site is served under, e.g. /fleetflyers-site on GitHub Pages
+// without a custom domain. Leave it unset when the site is served from the domain root.
+const BASE = (process.env.BASE || '').replace(/\/$/, '');
+const rebase = html => BASE ? html.replace(/\b(href|src|action)="\/(?!\/)/g, `$1="${BASE}/`) : html;
 
 const data = {};
 for (const f of await readdir(join(src, 'data'))) {
@@ -28,7 +32,7 @@ for (const f of pages) {
   const html = layout({ ...page.meta, body: page.body(data) }, data);
   const file = page.meta.path === '/' ? 'index.html' : page.meta.path === '/404' ? '404.html' : join(page.meta.path.slice(1), 'index.html');
   await mkdir(dirname(join(out, file)), { recursive: true });
-  await writeFile(join(out, file), html);
+  await writeFile(join(out, file), rebase(html));
   if (!page.meta.noindex) urls.push(page.meta.path);
   console.log('built', page.meta.path);
 }

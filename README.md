@@ -28,6 +28,12 @@ Most changes are edits to the data files. You shouldn't need to touch the page c
 
 Page wording lives in `src/pages/`, one file per page. Styles are in `src/css/site.css`, and the header and footer are in `src/layout.mjs`.
 
+## Preview on GitHub Pages
+
+`.github/workflows/pages.yml` builds and publishes the site on every push to `main`. Turn it on once in the repo's **Settings > Pages > Source: GitHub Actions**.
+
+Without a custom domain, Pages serves the site under `/fleetflyers-site/`. The workflow passes that path to the build as `BASE`, so links still work. The taster form doesn't send anything on Pages, because form handling only works on Netlify.
+
 ## Hosting (Netlify)
 
 `netlify.toml` tells Netlify to run `node build.mjs` and publish `_site`. Connect the GitHub repo in Netlify and every push to the main branch redeploys the site.
