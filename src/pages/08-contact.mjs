@@ -1,4 +1,4 @@
-import { esc, mapLink, button, tasterHref } from '../layout.mjs';
+import { esc, mapLink, tasterHref } from '../layout.mjs';
 
 export const meta = {
   path: '/contact', slug: 'contact', title: 'Contact',
@@ -18,7 +18,7 @@ export function body({ site, venues }) {
       <div class="card"><h3>Phone</h3><p><a href="tel:${esc(site.phoneHref)}">${esc(site.phone)}</a></p></div>
       <div class="card"><h3>Social</h3><p><a href="${esc(site.instagram)}">Instagram ${esc(site.instagramHandle)}</a><br><a href="${esc(site.facebook)}">Facebook</a></p></div>
     </div>
-    <p class="notice" style="margin-top:24px">New to the club? The quickest way in is to ${button(tasterHref, 'book a free taster', 'btn-line')}</p>
+    <p style="margin-top:24px">New to the club? The quickest way in is a <a href="${tasterHref}">free taster session</a>.</p>
   </div>
 </section>
 

@@ -6,7 +6,7 @@ export const meta = {
   image: 'action-2.jpg'
 };
 
-const groups = ['Under 10', 'Under 12', 'Under 14', 'Under 16', 'Girls (U13/U15)', 'Senior women', 'Senior men', 'Not sure'];
+const groups = ['Under 10 (age 8 to 9)', 'Under 12', 'Under 14', 'Under 16', 'Girls only (U13 and U15)', 'Senior women', 'Senior men'];
 const faqs = [
   ['Do I need to have played before?', 'No. Our open sessions are for every level, and coaches make sure beginners learn the basics while more experienced players are still challenged.'],
   ['What should I bring?', 'Trainers with non-marking soles, comfortable sports clothes and a water bottle.'],
@@ -50,9 +50,9 @@ export function body({ site }) {
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
       </div>
-      <fieldset class="field"><legend>Which group?</legend>
-        <div class="choice">${groups.map((g, i) => `<label><input type="radio" name="group" value="${esc(g)}"${i === groups.length - 1 ? ' checked' : ''}>${esc(g)}</label>`).join('')}</div>
-      </fieldset>
+      <div class="field"><label for="f-group">Which group?</label>
+        <select id="f-group" name="group"><option value="Not sure">Not sure, help me choose</option>${groups.map(g => `<option>${esc(g)}</option>`).join('')}</select>
+      </div>
       <fieldset class="field"><legend>Played before?</legend>
         <div class="choice"><label><input type="radio" name="experience" value="Never" checked>Never</label><label><input type="radio" name="experience" value="A bit, at school">A bit, at school</label><label><input type="radio" name="experience" value="Yes, in a team">Yes, in a team</label></div>
       </fieldset>

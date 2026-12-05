@@ -1,4 +1,4 @@
-import { esc, dayCards, mapLink, button, tasterHref } from '../layout.mjs';
+import { esc, dayCards, mapLink } from '../layout.mjs';
 
 export const meta = {
   path: '/training', slug: 'training', title: 'Training times and venues',
@@ -19,7 +19,7 @@ export function body({ site, timetable, venues }) {
       ${FILTERS.map(([k, l], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}
     </div>
     <div class="days" id="days">${dayCards(timetable.sessions, venues)}</div>
-    <p style="margin-top:22px">Not sure which group is right? ${button(tasterHref, 'Book a free taster', 'btn-line')} and we'll help you choose.</p>
+    <p style="margin-top:22px">Not sure which group is right? <a href="/contact/">Get in touch</a> and we'll help you choose.</p>
   </div>
 </section>
 
@@ -37,7 +37,8 @@ export function body({ site, timetable, venues }) {
   const btns = document.querySelectorAll('.filters button');
   const show = f => {
     btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
-    document.querySelectorAll('#days li').forEach(li => { li.hidden = f !== 'all' && li.dataset.cat !== f; });
+    document.querySelectorAll('#days .s').forEach(s => { s.hidden = f !== 'all' && s.dataset.cat !== f; });
+    document.querySelectorAll('#days li').forEach(li => { li.hidden = ![...li.querySelectorAll('.s')].some(s => !s.hidden); });
     document.querySelectorAll('#days .day').forEach(d => { d.hidden = ![...d.querySelectorAll('li')].some(li => !li.hidden); });
   };
   btns.forEach(b => b.addEventListener('click', () => show(b.dataset.f)));

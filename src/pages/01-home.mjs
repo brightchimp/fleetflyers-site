@@ -8,6 +8,7 @@ export function body({ site, timetable, venues, teams }) {
 <section class="hero trim" aria-labelledby="hero-title">
   <div class="photo fade"><img src="/img/u12-tournament.jpg" alt="Young Fleet Flyers players chasing the ball during a tournament game" width="1600" height="1067" fetchpriority="high"></div>
   <div class="hero-in">
+    <p class="kicker">Fleet &amp; Church Crookham</p>
     <h1 id="hero-title">Never played? Perfect.</h1>
     <p>Basketball for everyone in Fleet and Church Crookham. Proper coaching, friendly teams, and a path as far as you want to go.</p>
     <ul class="facts"><li>Juniors from 8</li><li>Girls and boys</li><li>Senior women and men</li></ul>
@@ -15,8 +16,9 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="promise-title">
+<section class="band ink" aria-labelledby="promise-title">
   <div class="wrap">
+    <p class="kicker">The club</p>
     <h2 id="promise-title">One club, and everyone plays</h2>
     <p class="lede">We take competing seriously and inclusion more seriously. The first job is getting more people playing; the second is helping them go as far as they want.</p>
     <div class="cards">
@@ -27,9 +29,10 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="sat-title">
+<section class="band" aria-labelledby="sat-title">
   <div class="wrap split">
     <div>
+      <p class="kicker">Start here</p>
       <h2 id="sat-title">Start on a Saturday</h2>
       <p class="lede">Most players start at our Saturday open sessions at St Nicholas School, grouped by age. Turn up, try it, and see if you like it. Your first session is free.</p>
       <p>There are also girls-only sessions on Tuesdays, a midweek U10 mixed group, and sessions for senior women and men.</p>
@@ -39,8 +42,9 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="path-title">
+<section class="band tint" aria-labelledby="path-title">
   <div class="wrap">
+    <p class="kicker">The pathway</p>
     <h2 id="path-title">Find your team</h2>
     <p class="lede">Wherever you start, there's a next step when you want one.</p>
     <div class="path">
@@ -49,8 +53,13 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band tint" aria-labelledby="pics-title">
+<div class="strip trim" role="img" aria-label="For the love of the game">
+  <div class="wrap">${varsity('FOR THE LOVE', 'white', '')}${varsity('OF THE GAME', 'white', '')}</div>
+</div>
+
+<section class="band" aria-labelledby="pics-title">
   <div class="wrap">
+    <p class="kicker">On court</p>
     <h2 id="pics-title">This is the Flyers</h2>
     <div class="gallery">
       <figure class="tall"><img src="/img/action-2.jpg" alt="Two Fleet Flyers girls in crimson kit on court" loading="lazy" width="1279" height="1600"></figure>
@@ -63,9 +72,10 @@ export function body({ site, timetable, venues, teams }) {
   </div>
 </section>
 
-<section class="band" aria-labelledby="coach-title">
+<section class="band tint" aria-labelledby="coach-title">
   <div class="wrap split flip">
     <div>
+      <p class="kicker">Coaches</p>
       <h2 id="coach-title">Coached by people who love the game</h2>
       <p class="lede">Our coaches include a founder who coaches at America's top skills camp, former National League players, and parents who got hooked watching their kids.</p>
       <p>Several of our assistant coaches also play for the senior women's team, and one started playing when the club first began.</p>

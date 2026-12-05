@@ -15,19 +15,28 @@ export function varsity(text, style = 'gold', label = text) {
   const w = Math.round(n * 76);
   const W = w + 48;
   const t = (fill, stroke, sw) => `<text x="${W / 2}" y="104" text-anchor="middle" textLength="${w}" lengthAdjust="spacingAndGlyphs" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke">${esc(text)}</text>`;
-  return `<svg class="varsity" viewBox="0 0 ${W} 136" role="img" aria-label="${esc(label)}">${t(s.ring, s.ring, 22)}${t(s.fill, s.line, 10)}</svg>`;
+  return `<svg class="varsity" viewBox="0 0 ${W} 136" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}>${t(s.ring, s.ring, 22)}${t(s.fill, s.line, 10)}</svg>`;
 }
 
 // Training sessions grouped by day, each as a list with hanging times.
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const TAGS = { open: ['Beginners welcome', 'open'], girls: ['Girls', 'girls'], mixed: ['Girls and boys', 'girls'] };
+const TAGS = { open: 'Beginners welcome', girls: 'Girls only', mixed: 'Girls and boys' };
 export function dayCards(sessions, venues) {
   return DAYS.filter(d => sessions.some(s => s.day === d)).map(d => {
     const rows = sessions.filter(s => s.day === d).sort((a, b) => a.start.localeCompare(b.start));
-    return `<section class="day" data-cats="${[...new Set(rows.map(r => r.category))].join(' ')}"><h3>${d}</h3><ol>${rows.map(r => {
+    const slots = [];
+    for (const r of rows) {
+      const key = r.start + r.end;
+      const slot = slots.find(s => s.key === key) || slots[slots.push({ key, start: r.start, end: r.end, rows: [] }) - 1];
+      // Same time, venue and kind of session: one line, e.g. "U14 and U16 JDL Boys".
+      const twin = slot.rows.find(x => x.venue === r.venue && x.category === r.category && x.group.split(' ').slice(1).join(' ') === r.group.split(' ').slice(1).join(' '));
+      if (twin) twin.group = twin.group.replace(/^(\S+)/, `$1 and ${r.group.split(' ')[0]}`);
+      else slot.rows.push({ ...r });
+    }
+    return `<section class="day"><h3>${d}</h3><ol>${slots.map(s => `<li><time>${esc(s.start)}–${esc(s.end)}</time><div>${s.rows.map(r => {
       const tag = TAGS[r.category];
-      return `<li data-cat="${esc(r.category)}"><time>${esc(r.start)}–${esc(r.end)}</time><div><b>${esc(r.group)}${tag ? ` <span class="tag ${tag[1]}">${tag[0]}</span>` : ''}</b><span class="v">${esc(venues[r.venue]?.name || r.venue)}</span></div></li>`;
-    }).join('')}</ol></section>`;
+      return `<div class="s" data-cat="${esc(r.category)}"><b>${esc(r.group)}${tag ? ` <span class="tag">${tag}</span>` : ''}</b><span class="v">${esc(venues[r.venue]?.name || r.venue)}</span></div>`;
+    }).join('')}</div></li>`).join('')}</ol></section>`;
   }).join('');
 }
 
@@ -117,7 +126,7 @@ ${page.body}
     </div>
     <div>
       <a class="be" href="https://www.basketballengland.co.uk/"><img src="/img/basketball-england.png" width="72" height="72" alt="Basketball England"></a>
-      <p class="small">Affiliated to Basketball England. Licensed coaches at every session.</p>
+      <p class="small">Affiliated to Basketball England.</p>
     </div>
   </div>
   <div class="wrap foot-base"><p>© ${new Date().getFullYear()} ${esc(site.name)}</p></div>
